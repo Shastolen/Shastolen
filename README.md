@@ -19,6 +19,7 @@
 </p>
 <!--END-->
 
+<!--TOOLS-->
 <h3 align="center">Main tools</h3>
 <p align="center">
   <a href="https://github.com/Shastolen/Orby"><b>Orby</b></a> (my own) ·
@@ -27,6 +28,7 @@
   <a href="https://claude.ai"><b>Claude</b></a> ·
   <a href="https://code.visualstudio.com"><b>VS Code</b></a>
 </p>
+<!--/TOOLS-->
 
 <h3 align="center">Games</h3>
 <p align="center">
