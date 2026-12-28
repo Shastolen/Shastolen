@@ -2,25 +2,23 @@
   <img src="https://raw.githubusercontent.com/Shastolen/Shastolen/main/banner.svg" alt="Shastolen" width="100%" />
 </div>
 
-
-
 <p align="center">
   <a href="https://shastolen.github.io/Shatisfy/"><img src="assets/demo.gif" width="600" alt="Shatisfy lyrics drawn as constellations" /></a>
 </p>
 
-### Projects
+<h3 align="center">Projects</h3>
 
 <!--START-->
-- [**Orby**](https://github.com/Shastolen/Orby): Local voice assistant
-- [**Shatisfy**](https://github.com/Shastolen/Shatisfy): Spotify lyrics visualizer
-- [**cgpa-calculator**](https://github.com/Shastolen/cgpa-calculator): CGPA calculator in C for Thapar grades
-- [**last-one-out**](https://github.com/Shastolen/last-one-out): Recommender evaluation study
-- [**games**](https://github.com/Shastolen/games): Browser games
-- [**BRIDGE**](https://github.com/Shastolen/BRIDGE): Japan travel app
+<p align="center">
+<a href="https://github.com/Shastolen/Orby"><b>Orby</b></a> · Local voice assistant<br />
+<a href="https://github.com/Shastolen/Shatisfy"><b>Shatisfy</b></a> · Spotify lyrics visualizer<br />
+<a href="https://github.com/Shastolen/cgpa-calculator"><b>cgpa-calculator</b></a> · CGPA calculator in C for Thapar grades<br />
+<a href="https://github.com/Shastolen/last-one-out"><b>last-one-out</b></a> · Recommender evaluation study<br />
+<a href="https://github.com/Shastolen/games"><b>games</b></a> · Browser games<br />
+<a href="https://github.com/Shastolen/BRIDGE"><b>BRIDGE</b></a> · Japan travel app
+</p>
 <!--END-->
 
-
-<!--TOOLS-->
 <h3 align="center">Main tools</h3>
 <p align="center">
   <a href="https://github.com/Shastolen/Orby"><b>Orby</b></a> (my own) ·
@@ -29,10 +27,9 @@
   <a href="https://claude.ai"><b>Claude</b></a> ·
   <a href="https://code.visualstudio.com"><b>VS Code</b></a>
 </p>
-<!--/TOOLS-->
 
-### Games
-
+<h3 align="center">Games</h3>
 <p align="center">
-  <a href="https://shastolen.github.io/games/ruinguard/"><b>▶ Play Ruinguard</b></a> · <a href="https://shastolen.github.io/games/mongor/">Play Mongor</a>
+  <a href="https://shastolen.github.io/games/ruinguard/"><b>▶ Play Ruinguard</b></a> ·
+  <a href="https://shastolen.github.io/games/mongor/">Play Mongor</a>
 </p>
