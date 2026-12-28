@@ -2,6 +2,17 @@
   <img src="https://raw.githubusercontent.com/Shastolen/Shastolen/main/banner.svg" alt="Shastolen" width="100%" />
 </div>
 
+<!--TOOLS-->
+<h3 align="center">Main tools</h3>
+<p align="center">
+  <a href="https://github.com/Shastolen/Orby"><b>Orby</b></a> (my own) ·
+  <a href="https://opencode.ai"><b>OpenCode</b></a> ·
+  <a href="https://antigravity.google"><b>Antigravity</b></a> ·
+  <a href="https://claude.ai"><b>Claude</b></a> ·
+  <a href="https://code.visualstudio.com"><b>VS Code</b></a>
+</p>
+<!--/TOOLS-->
+
 <p align="center">
   <a href="https://shastolen.github.io/Shatisfy/"><img src="assets/demo.gif" width="600" alt="Shatisfy lyrics drawn as constellations" /></a>
 </p>
