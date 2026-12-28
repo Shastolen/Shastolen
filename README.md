@@ -9,11 +9,11 @@
 <!--START-->
 | Project | What it is | Built with | Demo |
 | --- | --- | --- | --- |
-| [**Shatisfy**](https://github.com/Shastolen/Shatisfy) | Spotify lyrics as a living constellation for macOS | Swift | [✨ Live](https://shastolen.github.io/Shatisfy/) |
-| [**Orby**](https://github.com/Shastolen/Orby) | Local-first macOS voice assistant powered by Ollama | Swift | [✨ Live](https://shastolen.github.io/Orby/) |
-| [**last-one-out**](https://github.com/Shastolen/last-one-out) | How evaluation splits change recommender scores | Python | — |
-| [**games**](https://github.com/Shastolen/games) | Mongor and Ruinguard | JavaScript | [✨ Live](https://shastolen.github.io/games/) |
-| [**BRIDGE**](https://github.com/Shastolen/BRIDGE) | Android travel app for Japan routes | — | — |
+| [**Shatisfy**](https://github.com/Shastolen/Shatisfy) | Spotify lyrics as a living constellation for macOS — word-synced, album-art coloured, with a live HTML demo | Shell | [✨ Live](https://shastolen.github.io/Shatisfy/) |
+| [**Orby**](https://github.com/Shastolen/Orby) | Local-first macOS voice assistant powered by Ollama, with animated personas and a Spotify Night-Sky lyrics constellation visualizer. | HTML | [✨ Live](https://shastolen.github.io/Orby/) |
+| [**last-one-out**](https://github.com/Shastolen/last-one-out) | How much does the evaluation split change a recommender's score? A small MovieLens 1M check. | Python | — |
+| [**games**](https://github.com/Shastolen/games) | Two browser games: Mongor and Ruinguard | JavaScript | [✨ Live](https://shastolen.github.io/games/) |
+| [**BRIDGE**](https://github.com/Shastolen/BRIDGE) | BRIDGE to Japan — An Android travel app that curates Japan routes with a Supabase backend |  | — |
 <!--END-->
 
 ### 🛠️ Tech & Tools
