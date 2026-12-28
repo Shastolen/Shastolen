@@ -36,6 +36,8 @@ jobs:
               return f"- [**{r['name']}**]({r['html_url']})" + (f": {clean(about)}" if about else "")
           shown = [r for r in sorted(repos, key=lambda r: r["pushed_at"] or "", reverse=True)
                    if not (r["fork"] or r["archived"] or r["private"] or r["name"].lower() == owner.lower())]
+          PINNED = ["Orby", "Shatisfy"]
+          shown.sort(key=lambda r: PINNED.index(r["name"]) if r["name"] in PINNED else len(PINNED))
           table = "\n".join(line(r) for r in shown)
           text = open("README.md", encoding="utf-8").read()
           for start, end, body in [("<!--START-->", "<!--END-->", table)]:
