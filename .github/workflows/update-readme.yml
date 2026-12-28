@@ -33,12 +33,12 @@ jobs:
                    "BRIDGE": "Japan travel app"}
           def line(r):
               about = SHORT.get(r["name"]) or re.split(r" — |[.,:;(]", r["description"] or "")[0][:50]
-              return f"- [**{r['name']}**]({r['html_url']})" + (f": {clean(about)}" if about else "")
+              return f'<a href="{r["html_url"]}"><b>{r["name"]}</b></a>' + (f" · {clean(about)}" if about else "")
           shown = [r for r in sorted(repos, key=lambda r: r["pushed_at"] or "", reverse=True)
                    if not (r["fork"] or r["archived"] or r["private"] or r["name"].lower() == owner.lower())]
           PINNED = ["Orby", "Shatisfy"]
           shown.sort(key=lambda r: PINNED.index(r["name"]) if r["name"] in PINNED else len(PINNED))
-          table = "\n".join(line(r) for r in shown)
+          table = '<p align="center">\n' + "<br />\n".join(line(r) for r in shown) + "\n</p>"
           text = open("README.md", encoding="utf-8").read()
           for start, end, body in [("<!--START-->", "<!--END-->", table)]:
               text, n = re.subn(f"({start}).*?({end})", lambda m: m[1] + "\n" + body + "\n" + m[2], text, flags=re.S)
