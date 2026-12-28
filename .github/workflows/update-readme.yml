@@ -1,0 +1,48 @@
+name: Update README
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild project table
+        env:
+          TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, html, urllib.request
+          owner = os.environ["OWNER"]
+          repos, page = [], 1
+          while True:
+              req = urllib.request.Request(
+                  f"https://api.github.com/users/{owner}/repos?per_page=100&page={page}",
+                  headers={"Authorization": "Bearer " + os.environ["TOKEN"]})
+              batch = json.load(urllib.request.urlopen(req))
+              repos += batch
+              if len(batch) < 100: break
+              page += 1
+          def clean(t): return html.escape(t or "", quote=False).replace("|", "\\|").replace("\n", " ")
+          rows = ["| Project | What it is | Built with | Demo |", "| --- | --- | --- | --- |"]
+          for r in sorted(repos, key=lambda r: r["pushed_at"] or "", reverse=True):
+              if r["fork"] or r["archived"] or r["private"] or r["name"].lower() == owner.lower():
+                  continue
+              demo = r["homepage"] or (f"https://{owner.lower()}.github.io/{r['name']}/" if r["has_pages"] else "")
+              link = f"[✨ Live]({demo})" if demo else "—"
+              rows.append(f"| [**{r['name']}**]({r['html_url']}) | {clean(r['description'])} | {clean(r['language'])} | {link} |")
+          text = open("README.md", encoding="utf-8").read()
+          new, n = re.subn(r"(<!--START-->).*?(<!--END-->)",
+                           lambda m: m[1] + "\n" + "\n".join(rows) + "\n" + m[2], text, flags=re.S)
+          assert n == 1, "markers missing in README.md"
+          open("README.md", "w", encoding="utf-8").write(new)
+          PY
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --quiet README.md || { git commit -am "Update project list" && git push; }
