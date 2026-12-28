@@ -27,22 +27,34 @@ jobs:
               repos += batch
               if len(batch) < 100: break
               page += 1
-          def clean(t): return html.escape(t or "", quote=False).replace("|", "\\|").replace("\n", " ")
-          rows = ["| Project | What it is | Built with | Demo |", "| --- | --- | --- | --- |"]
-          for r in sorted(repos, key=lambda r: r["pushed_at"] or "", reverse=True):
-              if r["fork"] or r["archived"] or r["private"] or r["name"].lower() == owner.lower():
-                  continue
-              demo = r["homepage"] or (f"https://{owner.lower()}.github.io/{r['name']}/" if r["has_pages"] else "")
-              link = f"[✨ Live]({demo})" if demo else "—"
-              rows.append(f"| [**{r['name']}**]({r['html_url']}) | {clean(r['description'])} | {clean(r['language'])} | {link} |")
+          def clean(t): return html.escape(t or "")
+          def card(r):
+              n = r["name"]
+              img = f"assets/cards/{n}.png"
+              if not os.path.exists(img):
+                  img = f"assets/auto/{n}.svg"
+                  os.makedirs("assets/auto", exist_ok=True)
+                  hue = sum(map(ord, n)) % 360
+                  with open(img, "w", encoding="utf-8") as f:
+                      f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><rect width="640" height="360" fill="hsl({hue},45%,16%)"/><circle cx="540" cy="70" r="120" fill="hsl({hue},70%,45%)" opacity=".35"/><text x="320" y="195" font-family="sans-serif" font-size="46" font-weight="bold" fill="#fff" text-anchor="middle">{clean(n)}</text></svg>')
+              demo = r["homepage"] or (f"https://{owner.lower()}.github.io/{n}/" if r["has_pages"] else "")
+              live = f' · <a href="{clean(demo)}">✨ Live</a>' if demo else ""
+              lang = f'<br /><sub>{clean(r["language"])}</sub>' if r["language"] else ""
+              return f'<td width="50%" valign="top"><a href="{r["html_url"]}"><img src="{img}" width="100%" alt="{clean(n)}" /></a><br /><b><a href="{r["html_url"]}">{clean(n)}</a></b>{live}<br />{clean(r["description"])}{lang}</td>'
+          shown = [r for r in sorted(repos, key=lambda r: r["pushed_at"] or "", reverse=True)
+                   if not (r["fork"] or r["archived"] or r["private"] or r["name"].lower() == owner.lower())]
+          rows = ["<tr>" + "".join(card(r) for r in shown[i:i+2]) + "</tr>" for i in range(0, len(shown), 2)]
+          table = "<table>\n" + "\n".join(rows) + "\n</table>"
+          now = f'🔨 **Currently building:** [{shown[0]["name"]}]({shown[0]["html_url"]})' if shown else ""
           text = open("README.md", encoding="utf-8").read()
-          new, n = re.subn(r"(<!--START-->).*?(<!--END-->)",
-                           lambda m: m[1] + "\n" + "\n".join(rows) + "\n" + m[2], text, flags=re.S)
-          assert n == 1, "markers missing in README.md"
-          open("README.md", "w", encoding="utf-8").write(new)
+          for start, end, body in [("<!--START-->", "<!--END-->", table), ("<!--NOW-->", "<!--/NOW-->", now)]:
+              text, n = re.subn(f"({start}).*?({end})", lambda m: m[1] + "\n" + body + "\n" + m[2], text, flags=re.S)
+              assert n == 1, "markers missing in README.md"
+          open("README.md", "w", encoding="utf-8").write(text)
           PY
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git diff --quiet README.md || { git commit -am "Update project list" && git push; }
+          git add -A README.md; [ -d assets/auto ] && git add assets/auto
+          git diff --cached --quiet || { git commit -m "Update project list" && git push; }
