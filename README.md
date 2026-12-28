@@ -9,6 +9,7 @@
 ### Projects
 
 <!--START-->
+- [**cgpa-calculator**](https://github.com/Shastolen/cgpa-calculator): CGPA calculator in C for Thapar grades
 - [**Shatisfy**](https://github.com/Shastolen/Shatisfy): Spotify lyrics visualizer
 - [**Orby**](https://github.com/Shastolen/Orby): Local voice assistant
 - [**last-one-out**](https://github.com/Shastolen/last-one-out): Recommender evaluation study
