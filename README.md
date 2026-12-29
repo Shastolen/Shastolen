@@ -12,9 +12,9 @@
 <p align="center">
 <a href="https://github.com/Shastolen/Orby"><b>Orby</b></a> · Local voice assistant<br />
 <a href="https://github.com/Shastolen/Shatisfy"><b>Shatisfy</b></a> · Spotify lyrics visualizer<br />
+<a href="https://github.com/Shastolen/games"><b>games</b></a> · Browser games<br />
 <a href="https://github.com/Shastolen/cgpa-calculator"><b>cgpa-calculator</b></a> · CGPA calculator in C for Thapar grades<br />
 <a href="https://github.com/Shastolen/last-one-out"><b>last-one-out</b></a> · Recommender evaluation study<br />
-<a href="https://github.com/Shastolen/games"><b>games</b></a> · Browser games<br />
 <a href="https://github.com/Shastolen/BRIDGE"><b>BRIDGE</b></a> · Japan travel app
 </p>
 <!--END-->
