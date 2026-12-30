@@ -32,6 +32,7 @@
 
 <h3 align="center">Games</h3>
 <p align="center">
-  <a href="https://shastolen.github.io/games/ruinguard/"><b>▶ Play Ruinguard</b></a> ·
+  <a href="https://shastolen.github.io/games/null-surge/"><b>▶ Play Null Surge</b></a> ·
+  <a href="https://shastolen.github.io/games/ruinguard/">Play Ruinguard</a> ·
   <a href="https://shastolen.github.io/games/mongor/">Play Mongor</a>
 </p>
